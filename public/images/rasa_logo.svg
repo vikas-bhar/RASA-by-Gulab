@@ -1,0 +1,81 @@
+<svg viewBox="0 0 400 400" width="400" height="400" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <!-- Royal Crimson Gradient -->
+    <radialGradient id="crimsonBg" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stopColor="#A8151D" />
+      <stop offset="70%" stopColor="#7E0C12" />
+      <stop offset="100%" stopColor="#55050A" />
+    </radialGradient>
+
+    <!-- Gold Gradients -->
+    <linearGradient id="goldGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stopColor="#FFE082" />
+      <stop offset="35%" stopColor="#D4AF37" />
+      <stop offset="70%" stopColor="#AA7C11" />
+      <stop offset="100%" stopColor="#F5D77F" />
+    </linearGradient>
+
+    <linearGradient id="roseGold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stopColor="#FFFFFF" />
+      <stop offset="40%" stopColor="#FFD54F" />
+      <stop offset="100%" stopColor="#C99700" />
+    </linearGradient>
+
+    <filter id="medallionShadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" floodOpacity="0.25" />
+    </filter>
+  </defs>
+
+  <!-- Outer Ornate Ring -->
+  <circle cx="200" cy="200" r="190" fill="url(#crimsonBg)" stroke="url(#goldGradient)" stroke-width="8" filter="url(#medallionShadow)" />
+  <circle cx="200" cy="200" r="176" fill="none" stroke="url(#goldGradient)" stroke-width="2" stroke-dasharray="4 6" />
+  
+  <!-- Outer Ring Inscription Band -->
+  <circle cx="200" cy="200" r="168" fill="#FDFBF7" stroke="url(#goldGradient)" stroke-width="4" />
+
+  <!-- Arched Paths for Text -->
+  <path id="topTextArc" d="M 58 200 A 142 142 0 0 1 342 200" fill="none" />
+  <path id="bottomTextArc" d="M 342 200 A 142 142 0 0 1 58 200" fill="none" />
+
+  <!-- Top Inscription: RASA BY GULAB -->
+  <text font-family="'Cinzel', 'Playfair Display', Georgia, serif" font-size="28" font-weight="900" fill="#7E0C12" letter-spacing="4">
+    <textPath href="#topTextArc" startOffset="50%" text-anchor="middle">
+      RASA BY GULAB
+    </textPath>
+  </text>
+
+  <!-- Bottom Inscription: SINCE 1912 -->
+  <text font-family="'Cinzel', 'Playfair Display', Georgia, serif" font-size="20" font-weight="800" fill="#7E0C12" letter-spacing="5">
+    <textPath href="#bottomTextArc" startOffset="50%" text-anchor="middle">
+      ★ SINCE 1912 ★
+    </textPath>
+  </text>
+
+  <!-- Inner Medallion -->
+  <circle cx="200" cy="200" r="114" fill="url(#crimsonBg)" stroke="url(#goldGradient)" stroke-width="6" />
+  <circle cx="200" cy="200" r="106" fill="none" stroke="#FFD54F" stroke-width="1.5" stroke-dasharray="3 3" opacity="0.8" />
+
+  <!-- Botanical Rose Emblem at Center -->
+  <g transform="translate(200, 192) scale(1.15)">
+    <!-- Leaves -->
+    <path d="M -30 20 C -45 10 -40 -5 -25 0 C -15 5 -18 15 -30 20 Z" fill="#D4AF37" opacity="0.9" />
+    <path d="M 30 20 C 45 10 40 -5 25 0 C 15 5 18 15 30 20 Z" fill="#D4AF37" opacity="0.9" />
+    
+    <!-- Rose Petal Core -->
+    <circle cx="0" cy="-6" r="26" fill="url(#roseGold)" />
+    <path d="M 0 -30 C -18 -30 -28 -12 -24 6 C -20 22 -6 32 0 32 C 6 32 20 22 24 6 C 28 -12 18 -30 0 -30 Z" fill="url(#goldGradient)" />
+    
+    <!-- Inner Rose Filigree Layers -->
+    <path d="M 0 -22 C -10 -22 -16 -12 -12 2 C -8 14 0 20 0 20 C 0 20 8 14 12 2 C 16 -12 10 -22 0 -22 Z" fill="#A8151D" />
+    <circle cx="0" cy="-2" r="9" fill="url(#roseGold)" />
+    <path d="M -5 -3 C -2 -8 2 -8 5 -3 C 3 2 -3 2 -5 -3 Z" fill="#7E0C12" />
+  </g>
+
+  <!-- EST. 1912 side text inside inner medallion -->
+  <text x="135" y="200" text-anchor="middle" font-family="'Cinzel', Georgia, serif" font-size="11" font-weight="700" fill="#FFE082" letter-spacing="1">ESTD</text>
+  <text x="265" y="200" text-anchor="middle" font-family="'Cinzel', Georgia, serif" font-size="11" font-weight="700" fill="#FFE082" letter-spacing="1">1912</text>
+  
+  <!-- Subtle decorative stars -->
+  <polygon points="200,108 203,115 210,115 204,119 206,126 200,122 194,126 196,119 190,115 197,115" fill="url(#goldGradient)" />
+  <polygon points="200,272 203,279 210,279 204,283 206,290 200,286 194,290 196,283 190,279 197,279" fill="url(#goldGradient)" />
+</svg>

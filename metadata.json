@@ -1,0 +1,6 @@
+{
+  "name": "Rasa by Gulab | Artisanal Café & Patisserie Jammu",
+  "description": "Fast, mobile-first website for Rasa by Gulab, Jammu's premier artisanal café, patisserie, and dessert boutique with WhatsApp ordering, reservations, and location guide.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
