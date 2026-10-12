@@ -16,6 +16,7 @@ export interface MenuItem {
     | "beverages";
   price: number;
   description: string;
+  mainPoints?: string[];
   image: string;
   galleryImages?: string[];
   dietary: "veg" | "eggless" | "vegan";
@@ -52,6 +53,11 @@ export const MENU_ITEMS: MenuItem[] = [
     category: "chaat_snacks",
     price: 75,
     description: "The crown jewel of Jammu street food! Golden pan-crisped kulcha filled with pan-seared Dogra Kaladi (traditional ripened hill cheese), spiced onions, and tangy pomegranate-mint chutney.",
+    mainPoints: [
+      "Artisanal Dogra Kaladi (ripened hill cheese)",
+      "Golden pan-crisped warm kulcha",
+      "Tangy pomegranate-mint chutney & spiced onions"
+    ],
     image: "/images/jammu_kalhadi_kulcha_1791574645368.jpg",
     galleryImages: [
       "/images/jammu_kalhadi_kulcha_1791574645368.jpg",
@@ -71,6 +77,11 @@ export const MENU_ITEMS: MenuItem[] = [
     category: "mini_meals",
     price: 170,
     description: "Jammu's legendary pride! Authentic slow-simmered Bhaderwah red kidney beans infused with aromatic hill spices, served over fragrant steamed basmati rice and crowned with pure desi ghee.",
+    mainPoints: [
+      "Authentic Bhaderwah red kidney beans",
+      "Crown of golden pure desi ghee",
+      "Served over fragrant steamed basmati rice"
+    ],
     image: "/images/jammu_rajma_rice_1791574634263.jpg",
     galleryImages: [
       "/images/jammu_rajma_rice_1791574634263.jpg",
@@ -90,6 +101,11 @@ export const MENU_ITEMS: MenuItem[] = [
     category: "chaat_snacks",
     price: 135,
     description: "Royal crispy kachori filled with spiced potatoes, sprouted lentils, chilled sweet curd, tangy tamarind saunth, spicy mint chutney, ruby pomegranate seeds, and golden sev.",
+    mainPoints: [
+      "Royal crispy giant kachori shell",
+      "Spiced potatoes, sprouts & chilled sweet curd",
+      "Tangy tamarind, mint chutney & pomegranate"
+    ],
     image: "/images/rasa_raj_kachori_1791574658570.jpg",
     galleryImages: [
       "/images/rasa_raj_kachori_1791574658570.jpg",
@@ -109,6 +125,11 @@ export const MENU_ITEMS: MenuItem[] = [
     category: "breakfast",
     price: 150,
     description: "Twin fluffy golden bhaturas served with dark slow-cooked Amritsari choley, spiced potato, house-made carrot pickle, and pickled onions.",
+    mainPoints: [
+      "Twin puffed golden crisp bhaturas",
+      "Dark slow-cooked Amritsari spiced choley",
+      "House-cured carrot pickle & pickled onions"
+    ],
     image: "/images/rasa_choley_bhaturey_1791574670334.jpg",
     galleryImages: [
       "/images/rasa_choley_bhaturey_1791574670334.jpg",
@@ -129,6 +150,11 @@ export const MENU_ITEMS: MenuItem[] = [
     category: "thalis_platter",
     price: 310,
     description: "The grand vegetarian feast: Rich Dal Makhani, Mix Veg, Kadhai Paneer, Basmati Rice, 1 Crisp Lacha Parantha, 1 Butter Naan, Boondi Raita, Fresh Salad, and 2 Gulaab Jamuns.",
+    mainPoints: [
+      "Dal Makhani, Kadhai Paneer & Mix Veg",
+      "Basmati Rice, Laccha Parantha & Butter Naan",
+      "Boondi Raita, Salad & 2 Gulab Jamuns"
+    ],
     image: "/images/rasa_thali_deluxe_1791574688016.jpg",
     galleryImages: [
       "/images/rasa_thali_deluxe_1791574688016.jpg",
@@ -149,6 +175,11 @@ export const MENU_ITEMS: MenuItem[] = [
     category: "thalis_platter",
     price: 300,
     description: "Charcoal-roasted medley of Malai Paneer Tikka cubes with charred golden edges, grilled bell peppers, onions, served with cooling mint dip, laccha onions, and lemon wedges.",
+    mainPoints: [
+      "Charcoal-roasted Malai Paneer Tikka chunks",
+      "Charred bell peppers & seasoned onions",
+      "Cooling mint dip & lemon wedges"
+    ],
     image: "/images/rasa_paneer_tikka_1791582393253.jpg",
     galleryImages: [
       "/images/rasa_paneer_tikka_1791582393253.jpg",
@@ -168,6 +199,11 @@ export const MENU_ITEMS: MenuItem[] = [
     category: "curries",
     price: 260,
     description: "Velvety black lentils slow-simmered overnight over charcoal embers, finished with farm butter, heavy cream, and roasted kasuri methi.",
+    mainPoints: [
+      "Overnight charcoal-simmered black urad lentils",
+      "Pure farm butter & velvety cream",
+      "Aromatic roasted kasuri methi finish"
+    ],
     image: "/images/rasa_dal_makhani_1791582415936.jpg",
     galleryImages: [
       "/images/rasa_dal_makhani_1791582415936.jpg",
@@ -187,6 +223,11 @@ export const MENU_ITEMS: MenuItem[] = [
     category: "sweets",
     price: 160,
     description: "Artisanal saffron-infused pistachio kulfi served in a crystal glass with silky cornstarch falooda strands, sabja seeds, rose syrup, and chilled rabri.",
+    mainPoints: [
+      "Artisanal Kashmiri saffron & pistachio kulfi",
+      "Silky cornstarch falooda & chilled rabri",
+      "Sabja seeds & royal rose syrup drizzle"
+    ],
     image: "/images/rasa_kulfi_falooda_1791582404878.jpg",
     galleryImages: [
       "/images/rasa_kulfi_falooda_1791582404878.jpg",
@@ -206,6 +247,11 @@ export const MENU_ITEMS: MenuItem[] = [
     category: "south_indian",
     price: 185,
     description: "Extra-crisp golden fermented crepe toasted with Amul butter, filled with fragrant mustard-curry leaf potato bhaji, paired with hot lentil sambar and freshly ground coconut chutneys.",
+    mainPoints: [
+      "Extra-crisp golden crepe toasted with butter",
+      "Mustard & curry leaf spiced potato bhaji",
+      "Piping hot sambar & fresh coconut chutneys"
+    ],
     image: "/images/rasa_masala_dosa_1791582043385.jpg",
     galleryImages: [
       "/images/rasa_masala_dosa_1791582043385.jpg",
@@ -225,6 +271,11 @@ export const MENU_ITEMS: MenuItem[] = [
     category: "sweets",
     price: 240,
     description: "Tasting assortment of Gulab's iconic confectioneries since 1912: Rose Kalakand, Kaju Katli, Moti Choor Ladoo, and hot Khoya Gulab Jamun.",
+    mainPoints: [
+      "4 Signature 1912 heritage confections",
+      "Rose Kalakand, Kaju Katli & Moti Choor",
+      "Hot Khoya Gulab Jamun made with pure desi ghee"
+    ],
     image: "/images/rasa_gulab_sweets_platter_1791582054346.jpg",
     galleryImages: [
       "/images/rasa_gulab_sweets_platter_1791582054346.jpg",
