@@ -3,14 +3,12 @@
 import React, { useState } from "react";
 import Image from "next/image";
 import { RESTAURANT_INFO } from "@/data/restaurant-info";
-import { Instagram, Heart, MessageCircle, ExternalLink, X } from "lucide-react";
+import { Instagram, ExternalLink, X } from "lucide-react";
 
 interface InstaPost {
   id: string;
   image: string;
   caption: string;
-  likes: number;
-  comments: number;
   date: string;
 }
 
@@ -18,50 +16,38 @@ const INSTA_POSTS: InstaPost[] = [
   {
     id: "post-1",
     image: "/images/jammu_kalhadi_kulcha_1791574645368.jpg",
-    caption: "The iconic Jammu Kalhadi Kulcha! Golden, pan-crisped, and oozing with artisanal Dogra Kaladi cheese and pomegranate chutney. 🧀✨ #KalhadiKulcha #JammuSpecial #RasaByGulab",
-    likes: 984,
-    comments: 67,
-    date: "1 day ago",
+    caption: "The iconic Jammu Kalhadi Kulcha! Golden, pan-crisped, and filled with Dogra Kaladi cheese and tangy chutney. 🧀✨ #KalhadiKulcha #JammuSpecial #RasaByGulab",
+    date: "[Recent]",
   },
   {
     id: "post-2",
     image: "/images/jammu_rajma_rice_1791574634263.jpg",
     caption: "Nothing comforts the soul like Jammu's own Rajma Chawal with a fragrant dollop of pure Desi Ghee. Comfort on a plate. 🍛❤️ #RajmaChawal #DograFood #JammuEats",
-    likes: 1240,
-    comments: 92,
-    date: "2 days ago",
+    date: "[Recent]",
   },
   {
     id: "post-3",
     image: "/images/rasa_choley_bhaturey_1791574670334.jpg",
-    caption: "Morning breakfast ritual: Golden puffed bhaturas with rich dark spiced choley & pickled carrots. 6:00 AM onwards! ☕🥟 #CholeyBhaturey #BreakfastInJammu",
-    likes: 812,
-    comments: 54,
-    date: "4 days ago",
+    caption: "Morning breakfast ritual: Golden puffed bhaturas with spiced choley & pickled carrots. 🥟 #CholeyBhaturey #BreakfastInJammu",
+    date: "[Recent]",
   },
   {
     id: "post-4",
     image: "/images/rasa_raj_kachori_1791574658570.jpg",
-    caption: "The King of Chaats: Crispy Raj Kachori bursting with sprouts, creamy dahi, tangy saunth & ruby pomegranate pearls. 👑🫓 #RajKachori #ChaatLovers",
-    likes: 928,
-    comments: 61,
-    date: "1 week ago",
+    caption: "The King of Chaats: Crispy Raj Kachori bursting with sprouts, chilled dahi, tangy saunth & ruby pomegranate pearls. 🫓 #RajKachori #ChaatLovers",
+    date: "[Recent]",
   },
   {
     id: "post-5",
     image: "/images/rasa_thali_deluxe_1791574688016.jpg",
-    caption: "Grand Thali Deluxe: Dal Makhani, Kadhai Paneer, Mix Veg, Lacha Parantha, Butter Naan & 2 Gulab Jamuns. Pure vegetarian royalty. 🍽️✨ #ThaliDeluxe #PureVeg",
-    likes: 1045,
-    comments: 78,
-    date: "1 week ago",
+    caption: "Grand Thali Deluxe: Dal Makhani, Kadhai Paneer, Mix Veg, Lachha Paratha, Butter Naan & 2 Gulab Jamuns. Pure vegetarian feast. 🍽️✨ #ThaliDeluxe #PureVeg",
+    date: "[Recent]",
   },
   {
     id: "post-6",
     image: "/images/hero_rasa_ambience_1791568482406.jpg",
-    caption: "Welcoming you to our warm dining sanctuary in Channi Himmat, Jammu. Gulab legacy since 1912. 🌹🏛️ #RasaByGulab #JammuRestaurants #Since1912",
-    likes: 890,
-    comments: 49,
-    date: "2 weeks ago",
+    caption: "Welcoming you to our warm dining sanctuary in Channi Himmat, Jammu. 🌹🏛️ #RasaByGulab #JammuRestaurants",
+    date: "[Recent]",
   },
 ];
 
@@ -87,7 +73,7 @@ export function InstagramGallery() {
               Moments from the Restaurant
             </h2>
             <p className="text-sm text-[#5C4C48] max-w-lg">
-              Tag us in your stories and food reels. Follow <strong className="text-[#2B2220]">@rasabygulab</strong> to stay updated on daily specials and festival sweets.
+              Follow <strong className="text-[#2B2220]">@rasabygulab</strong> on Instagram for real photos, customer stories, and daily kitchen specials.
             </p>
           </div>
 
@@ -105,7 +91,7 @@ export function InstagramGallery() {
           </div>
         </div>
 
-        {/* 6-Card Instagram Grid */}
+        {/* 6-Card Instagram Grid without fabricated counts */}
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3 sm:gap-4">
           {INSTA_POSTS.map((post) => (
             <div
@@ -115,27 +101,21 @@ export function InstagramGallery() {
             >
               <Image
                 src={post.image}
-                alt="Instagram post from Rasa by Gulab"
+                alt="Instagram post preview from Rasa by Gulab"
                 fill
                 sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 16vw"
                 className="object-cover group-hover:scale-106 transition-transform duration-300"
                 referrerPolicy="no-referrer"
               />
 
-              {/* Instagram Hover Overlay */}
-              <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-200 flex flex-col items-center justify-center gap-3 text-white p-3 text-center">
-                <div className="flex items-center gap-3 text-xs font-semibold">
-                  <span className="flex items-center gap-1">
-                    <Heart className="w-3.5 h-3.5 fill-white" />
-                    {post.likes}
-                  </span>
-                  <span className="flex items-center gap-1">
-                    <MessageCircle className="w-3.5 h-3.5 fill-white" />
-                    {post.comments}
-                  </span>
-                </div>
-                <span className="text-[11px] underline underline-offset-2 opacity-90">
-                  View Story
+              {/* Clean Instagram Hover Overlay without view counts */}
+              <div className="absolute inset-0 bg-black/45 opacity-0 group-hover:opacity-100 transition-opacity duration-200 flex flex-col items-center justify-center gap-2 text-white p-3 text-center">
+                <Instagram className="w-5 h-5 text-white" />
+                <span className="text-xs font-semibold tracking-wide">
+                  View Post
+                </span>
+                <span className="text-[10px] text-white/80 font-mono">
+                  [Sample post]
                 </span>
               </div>
             </div>
@@ -165,7 +145,7 @@ export function InstagramGallery() {
                 />
               </div>
 
-              {/* Caption & Stats */}
+              {/* Caption & Clean Link */}
               <div className="p-6 md:w-1/2 flex flex-col justify-between space-y-4">
                 <div className="space-y-3">
                   <div className="flex items-center gap-2">
@@ -182,20 +162,15 @@ export function InstagramGallery() {
                     {activePost.caption}
                   </p>
 
-                  <p className="text-[11px] text-[#8C7A75]">
-                    Posted {activePost.date}
+                  <p className="text-[11px] text-[#8C7A75] font-mono">
+                    [Sample post preview]
                   </p>
                 </div>
 
                 <div className="pt-4 border-t border-[#E8DFD8] flex items-center justify-between">
-                  <div className="flex items-center gap-3 text-xs text-[#5C4C48]">
-                    <span className="flex items-center gap-1 font-semibold text-[#A84A57]">
-                      <Heart className="w-3.5 h-3.5 fill-[#A84A57]" /> {activePost.likes}
-                    </span>
-                    <span className="flex items-center gap-1">
-                      <MessageCircle className="w-3.5 h-3.5" /> {activePost.comments}
-                    </span>
-                  </div>
+                  <span className="text-xs text-[#8C7A75]">
+                    Instagram Concept Preview
+                  </span>
 
                   <a
                     href={RESTAURANT_INFO.instagramUrl}
@@ -203,7 +178,7 @@ export function InstagramGallery() {
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-1 text-xs font-semibold text-[#A84A57] hover:underline"
                   >
-                    <span>Open on App</span>
+                    <span>Open Instagram</span>
                     <ExternalLink className="w-3 h-3" />
                   </a>
                 </div>

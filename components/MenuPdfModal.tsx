@@ -26,7 +26,7 @@ export function MenuPdfModal({ isOpen, onClose }: MenuPdfModalProps) {
           <div className="flex items-center gap-2">
             <span className="w-2.5 h-2.5 rounded-full bg-[#C84B31]" />
             <h3 className="font-serif font-bold text-sm sm:text-base text-[#2B2220]">
-              Official Menu Sheet · RASA by Gulab Since 1912
+              Menu Sheet · RASA by Gulab [Sample Preview]
             </h3>
           </div>
 
@@ -60,18 +60,18 @@ export function MenuPdfModal({ isOpen, onClose }: MenuPdfModalProps) {
                 className="object-cover"
               />
             </div>
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#C84B31]/10 text-xs font-bold text-[#C84B31]">
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#C84B31]/10 text-xs font-bold text-[#C84B31] font-mono">
               <Award className="w-3.5 h-3.5" />
-              <span>100% PURE VEGETARIAN · SINCE 1912</span>
+              <span>[Pure Vegetarian: confirm with owner] · [Since 1912: confirm with owner]</span>
             </div>
             <h1 className="font-serif text-3xl sm:text-4xl font-black tracking-tight text-[#2B2220]">
               RASA <span className="text-[#C84B31] font-normal">by Gulab</span>
             </h1>
-            <p className="text-xs uppercase tracking-widest text-[#8C7A75] font-semibold">
-              Channi Himmat, Jammu, J&amp;K · Breakfast from 6:00 AM · All-Day Dining
+            <p className="text-xs uppercase tracking-widest text-[#8C7A75] font-semibold font-mono">
+              Channi Himmat, Jammu, J&amp;K · Hours: [hh:mm - hh:mm] [confirm with owner]
             </p>
-            <p className="text-xs text-[#6C5B56]">
-              {RESTAURANT_INFO.address.locality}, Jammu · Orders on WhatsApp: {RESTAURANT_INFO.phone}
+            <p className="text-xs text-[#6C5B56] font-mono">
+              {RESTAURANT_INFO.address.locality}, Jammu · WhatsApp: {RESTAURANT_INFO.phone}
             </p>
           </div>
 
@@ -118,7 +118,7 @@ export function MenuPdfModal({ isOpen, onClose }: MenuPdfModalProps) {
               Taxes as applicable. Prepared in hygienic kitchens using pure ingredients and authentic recipes.
             </p>
             <p className="font-serif italic text-[#C84B31]">
-              Thank you for dining with RASA by Gulab Since 1912, Jammu.
+              Rasa by Gulab, Channi Himmat, Jammu [Concept Preview].
             </p>
           </div>
         </div>

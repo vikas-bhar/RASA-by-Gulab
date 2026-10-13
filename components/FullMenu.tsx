@@ -4,6 +4,7 @@ import React, { useState, useMemo } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { MENU_ITEMS, MENU_CATEGORIES } from "@/data/menu-data";
+import { RESTAURANT_HOURS } from "@/data/restaurant-info";
 import { useCart } from "@/context/cart-context";
 import { Search, Plus, Download, MessageCircle, Clock, ChevronDown, Sparkles, ArrowRight } from "lucide-react";
 
@@ -59,14 +60,14 @@ export function FullMenu({ onOpenPdfModal }: FullMenuProps) {
         {/* Top Header & Actions */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8 pb-6 border-b border-[#E8DFD8]">
           <div className="space-y-2">
-            <span className="text-xs font-semibold uppercase tracking-widest text-[#C84B31]">
-              100% Shuddh Shakahari · Since 1912
+            <span className="text-xs font-semibold uppercase tracking-widest text-[#C84B31] font-mono">
+              [Shuddh Shakahari: confirm with owner] · [Since 1912: confirm with owner]
             </span>
             <h2 className="font-serif text-3xl sm:text-4xl font-bold tracking-tight text-[#2B2220]">
               The Menu Highlights
             </h2>
             <p className="text-sm text-[#5C4C48] max-w-xl">
-              From dawn breakfast at 6:00 AM to all-day chaats, tandoori curries, Jammu specialties, and Gulab heritage sweets.
+              From morning breakfast to all-day chaats, tandoori curries, Jammu specialties, and Gulab heritage sweets.
             </p>
           </div>
 
@@ -124,9 +125,9 @@ export function FullMenu({ onOpenPdfModal }: FullMenuProps) {
             </div>
 
             {/* Timing notice */}
-            <div className="flex items-center gap-2 text-xs text-[#6C5B56] bg-white px-3 py-2 rounded-xl border border-[#E8DFD8]">
+            <div className="flex items-center gap-2 text-xs text-[#6C5B56] bg-white px-3 py-2 rounded-xl border border-[#E8DFD8] font-mono">
               <Clock className="w-3.5 h-3.5 text-[#C84B31]" />
-              <span>Breakfast: 6 AM – 11 AM | Meals: 11 AM – 10 PM</span>
+              <span>Hours: {RESTAURANT_HOURS.display}</span>
             </div>
           </div>
         </div>

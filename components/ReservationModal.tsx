@@ -42,7 +42,7 @@ export function ReservationModal({ isOpen, onClose }: ReservationModalProps) {
       `_Please confirm availability for our table._`;
 
     const encoded = encodeURIComponent(message);
-    const whatsappUrl = `https://wa.me/${RESTAURANT_INFO.whatsappNumber}?text=${encoded}`;
+    const whatsappUrl = `https://wa.me/?text=${encoded}`;
     window.open(whatsappUrl, "_blank", "noopener,noreferrer");
   };
 
@@ -54,7 +54,7 @@ export function ReservationModal({ isOpen, onClose }: ReservationModalProps) {
           <div>
             <div className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-widest text-[#C84B31]">
               <Sparkles className="w-3.5 h-3.5" />
-              <span>Channi Himmat, Jammu · Since 1912</span>
+              <span>Channi Himmat, Jammu · [Since 1912: confirm with owner]</span>
             </div>
             <h3 className="font-serif text-xl sm:text-2xl font-bold text-[#2B2220]">
               Reserve Your Table

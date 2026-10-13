@@ -127,17 +127,17 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
       `*Selected Items:*\n${itemsSummary}\n\n` +
       `*Estimated Total:* ₹${totalPrice}\n` +
       (specialNotes.trim() ? `*Special Request:* ${specialNotes.trim()}\n\n` : "\n") +
-      `_Sent from rasabygulab.com web portal_`;
+      `_Sent from Rasa by Gulab online concept preview_`;
 
     const encoded = encodeURIComponent(message);
-    const whatsappUrl = `https://wa.me/${RESTAURANT_INFO.whatsappNumber}?text=${encoded}`;
+    const whatsappUrl = `https://wa.me/?text=${encoded}`;
     window.open(whatsappUrl, "_blank", "noopener,noreferrer");
   };
 
   const quickWhatsAppOrderItem = (item: MenuItem) => {
-    const message = `Hello *Rasa by Gulab*! 👋\nI would like to order:\n\n• 1x *${item.name}* (₹${item.price})\n\nPlease let me know availability and preparation time. Thank you!`;
+    const message = `Hello *Rasa by Gulab*! 👋\nI would like to order:\n\n• 1x *${item.name}* (₹${item.price} [Sample price])\n\nPlease let me know availability. Thank you!`;
     const encoded = encodeURIComponent(message);
-    const whatsappUrl = `https://wa.me/${RESTAURANT_INFO.whatsappNumber}?text=${encoded}`;
+    const whatsappUrl = `https://wa.me/?text=${encoded}`;
     window.open(whatsappUrl, "_blank", "noopener,noreferrer");
   };
 

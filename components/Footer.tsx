@@ -3,17 +3,17 @@
 import React from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { RESTAURANT_INFO } from "@/data/restaurant-info";
-import { Instagram, MessageCircle, MapPin, Phone, Mail, ArrowUp } from "lucide-react";
+import { RESTAURANT_INFO, RESTAURANT_HOURS } from "@/data/restaurant-info";
+import { Instagram, MessageCircle, MapPin, ArrowUp } from "lucide-react";
 
-interface FooterProps {
-  onOpenOwnerGuide: () => void;
-}
-
-export function Footer({ onOpenOwnerGuide }: FooterProps) {
+export function Footer() {
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
+
+  const whatsappPreFilled = encodeURIComponent(
+    "Hi Rasa by Gulab Jammu! 👋 I would like to inquire about your menu / table reservation."
+  );
 
   return (
     <footer className="bg-[#211A18] text-[#D8CFCA] pt-16 pb-16 border-t border-[#3B302C]">
@@ -35,13 +35,13 @@ export function Footer({ onOpenOwnerGuide }: FooterProps) {
                   RASA <span className="text-[#DF6B2C] font-normal text-lg">by Gulab</span>
                 </span>
                 <span className="text-[10px] tracking-widest uppercase font-semibold text-[#A89D98]">
-                  Since 1912 · Pure Vegetarian
+                  [Since 1912: confirm with owner] · Pure Vegetarian
                 </span>
               </div>
             </div>
 
             <p className="text-xs sm:text-sm text-[#A89D98] leading-relaxed max-w-sm">
-              Carrying forward Gulab&apos;s 114-year legacy of culinary purity in Jammu. Serving authentic Kalhadi Kulcha, Desi Ghee Rajma Chawal, North Indian meals, and legendary sweets.
+              Carrying forward Gulab&apos;s culinary legacy [114-year claim: confirm with owner] in Jammu. Serving authentic Kalhadi Kulcha, Desi Ghee Rajma Chawal, North Indian meals, and traditional sweets.
             </p>
 
             <div className="flex items-center gap-3 pt-2">
@@ -57,7 +57,7 @@ export function Footer({ onOpenOwnerGuide }: FooterProps) {
               </a>
 
               <a
-                href={`https://wa.me/${RESTAURANT_INFO.whatsappNumber}`}
+                href={`https://wa.me/?text=${whatsappPreFilled}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="w-9 h-9 rounded-full bg-[#2E2422] hover:bg-[#25D366] text-[#D8CFCA] hover:text-white flex items-center justify-center transition-colors"
@@ -96,6 +96,11 @@ export function Footer({ onOpenOwnerGuide }: FooterProps) {
                 </Link>
               </li>
               <li>
+                <Link href="/#order-online" className="text-[#25D366] hover:text-white transition-colors font-semibold">
+                  Order Online (WhatsApp, Zomato, Swiggy)
+                </Link>
+              </li>
+              <li>
                 <Link href="/#menu" className="hover:text-white transition-colors">
                   Menu Highlights
                 </Link>
@@ -112,7 +117,7 @@ export function Footer({ onOpenOwnerGuide }: FooterProps) {
               </li>
               <li>
                 <Link href="/#reviews" className="hover:text-white transition-colors">
-                  Google Guest Reviews
+                  Guest Reviews
                 </Link>
               </li>
               <li>
@@ -120,7 +125,6 @@ export function Footer({ onOpenOwnerGuide }: FooterProps) {
                   Directions & Parking
                 </Link>
               </li>
-
             </ul>
           </div>
 
@@ -133,21 +137,12 @@ export function Footer({ onOpenOwnerGuide }: FooterProps) {
               <p>
                 {RESTAURANT_INFO.address.street}, {RESTAURANT_INFO.address.locality}, {RESTAURANT_INFO.address.city}, J&K — {RESTAURANT_INFO.address.postalCode}
               </p>
-              <p className="text-white/80 font-medium">
-                Open Daily: {RESTAURANT_INFO.hours.time}
+              <p className="text-white/80 font-medium font-mono">
+                Open Daily: {RESTAURANT_HOURS.display}
               </p>
-              <p className="text-[#C5A059]">
+              <p className="text-[#C5A059] font-mono">
                 Phone: {RESTAURANT_INFO.phone}
               </p>
-            </div>
-
-            <div className="pt-2">
-              <button
-                onClick={onOpenOwnerGuide}
-                className="inline-flex items-center gap-1.5 text-[11px] text-[#A89D98] hover:text-white underline underline-offset-4 cursor-pointer"
-              >
-                Owner Checklist & Deployment Guide &rarr;
-              </button>
             </div>
           </div>
         </div>
@@ -155,7 +150,7 @@ export function Footer({ onOpenOwnerGuide }: FooterProps) {
         {/* Bottom Bar & Credit Line */}
         <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#7A6D68]">
           <p>
-            Crafted with love for Jammu. &copy; {new Date().getFullYear()} Rasa by Gulab. All rights reserved.
+            Design concept preview. &copy; {new Date().getFullYear()} Rasa by Gulab. All rights reserved.
           </p>
 
           <button

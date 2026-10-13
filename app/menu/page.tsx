@@ -17,7 +17,6 @@ import { MobileStickyBar } from "@/components/MobileStickyBar";
 import { OrderCartDrawer } from "@/components/OrderCartDrawer";
 import { ReservationModal } from "@/components/ReservationModal";
 import { MenuPdfModal } from "@/components/MenuPdfModal";
-import { OwnerChecklistModal } from "@/components/OwnerChecklistModal";
 import {
   Search,
   Plus,
@@ -56,7 +55,6 @@ function DetailedMenuContent() {
   // General App Modals
   const [reservationOpen, setReservationOpen] = useState(false);
   const [pdfModalOpen, setPdfModalOpen] = useState(false);
-  const [ownerGuideOpen, setOwnerGuideOpen] = useState(false);
 
   const { addItem, quickWhatsAppOrderItem } = useCart();
 
@@ -120,9 +118,9 @@ function DetailedMenuContent() {
 
   const handleModalWhatsAppOrder = (dish: MenuItem) => {
     const text = encodeURIComponent(
-      `Hi Rasa by Gulab! 👋 I would like to order ${modalQuantity}x "${dish.name}" (₹${dish.price * modalQuantity}). Could you please confirm preparation time?`
+      `Hi Rasa by Gulab! 👋 I would like to order ${modalQuantity}x "${dish.name}" (₹${dish.price * modalQuantity} [Sample price]). Could you please confirm availability?`
     );
-    window.open(`https://wa.me/${RESTAURANT_INFO.whatsappNumber}?text=${text}`, "_blank");
+    window.open(`https://wa.me/?text=${text}`, "_blank");
   };
 
   return (
@@ -130,7 +128,6 @@ function DetailedMenuContent() {
       {/* Navigation */}
       <Navbar
         onOpenReservation={() => setReservationOpen(true)}
-        onOpenOwnerGuide={() => setOwnerGuideOpen(true)}
       />
 
       <main className="flex-1 pt-24 pb-20">
@@ -173,7 +170,7 @@ function DetailedMenuContent() {
                   <span>Download PDF Menu</span>
                 </button>
                 <a
-                  href={`https://wa.me/${RESTAURANT_INFO.whatsappNumber}?text=${encodeURIComponent(
+                  href={`https://wa.me/?text=${encodeURIComponent(
                     "Hi Rasa by Gulab! I'm browsing the detailed menu and would like to ask a question."
                   )}`}
                   target="_blank"
@@ -597,8 +594,8 @@ function DetailedMenuContent() {
                 <div className="space-y-1.5">
                   <div className="flex items-center gap-2">
                     <span className="w-2.5 h-2.5 rounded-full bg-[#34A853]" title="Vegetarian" />
-                    <span className="text-xs font-bold uppercase tracking-wider text-[#C84B31]">
-                      100% Shuddh Shakahari · Gulab Since 1912
+                    <span className="text-xs font-bold uppercase tracking-wider text-[#C84B31] font-mono">
+                      [Shuddh Shakahari: confirm with owner] · [Since 1912: confirm with owner]
                     </span>
                   </div>
                   <h2 className="font-serif text-2xl sm:text-3xl font-black text-[#2B2220]">
@@ -607,6 +604,9 @@ function DetailedMenuContent() {
                   <div className="flex items-baseline gap-2">
                     <span className="font-sans font-black text-2xl text-[#2B2220]">
                       ₹{selectedDish.price}
+                    </span>
+                    <span className="text-[10px] text-[#8C7A75] font-mono font-normal">
+                      [Sample price, confirm with owner]
                     </span>
                     {selectedDish.unit && (
                       <span className="text-xs text-[#8C7A75]">({selectedDish.unit})</span>
@@ -741,7 +741,7 @@ function DetailedMenuContent() {
       )}
 
       {/* Footer */}
-      <Footer onOpenOwnerGuide={() => setOwnerGuideOpen(true)} />
+      <Footer />
 
       {/* Mobile Sticky Bar & Drawers */}
       <MobileStickyBar />
@@ -753,10 +753,6 @@ function DetailedMenuContent() {
       <MenuPdfModal
         isOpen={pdfModalOpen}
         onClose={() => setPdfModalOpen(false)}
-      />
-      <OwnerChecklistModal
-        isOpen={ownerGuideOpen}
-        onClose={() => setOwnerGuideOpen(false)}
       />
     </div>
   );

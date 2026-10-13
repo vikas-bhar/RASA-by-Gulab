@@ -12,7 +12,7 @@ export function MobileStickyBar() {
   const whatsappPreFilled = encodeURIComponent(
     "Hi Rasa by Gulab Jammu! 👋 I would like to place an order / check menu items."
   );
-  const whatsappUrl = `https://wa.me/${RESTAURANT_INFO.whatsappNumber}?text=${whatsappPreFilled}`;
+  const whatsappUrl = `https://wa.me/?text=${whatsappPreFilled}`;
 
   return (
     <aside

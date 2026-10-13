@@ -36,12 +36,12 @@ export const MENU_CATEGORIES = [
   { id: "thalis_platter", label: "Thalis & Platters" },
   { id: "curries", label: "A La Carte Curries" },
   { id: "tandoor", label: "Tandoori Breads" },
-  { id: "breakfast", label: "Breakfast (6-11 AM)" },
+  { id: "breakfast", label: "Breakfast" },
   { id: "south_indian", label: "South Indian" },
   { id: "chinese", label: "Chinese Delights" },
   { id: "burgers_sandwiches", label: "Burgers & Sandwiches" },
-  { id: "sweets", label: "Gulab Sweets (1912)" },
-  { id: "yatri_meals", label: "Yatri Meals (₹50)" },
+  { id: "sweets", label: "Gulab Sweets" },
+  { id: "yatri_meals", label: "Yatri & Pilgrim Meals" },
   { id: "beverages", label: "Chai, Shakes & Drinks" },
 ] as const;
 
@@ -93,7 +93,7 @@ export const MENU_ITEMS: MenuItem[] = [
     spiceLevel: "medium",
     portion: "Generous bowl (Serves 1-2)",
     tags: ["Jammu Pride", "Desi Ghee", "Gluten-Free"],
-    pairingNote: "Served piping hot with sliced laccha onions, anardana chutney & spicy mango pickle.",
+    pairingNote: "Served piping hot with sliced lachha onions, anardana chutney & spicy mango pickle.",
   },
   {
     id: "sig-3",
@@ -149,10 +149,10 @@ export const MENU_ITEMS: MenuItem[] = [
     name: "Thali Deluxe",
     category: "thalis_platter",
     price: 310,
-    description: "The grand vegetarian feast: Rich Dal Makhani, Mix Veg, Kadhai Paneer, Basmati Rice, 1 Crisp Lacha Parantha, 1 Butter Naan, Boondi Raita, Fresh Salad, and 2 Gulaab Jamuns.",
+    description: "The grand vegetarian feast: Rich Dal Makhani, Mix Veg, Kadhai Paneer, Basmati Rice, 1 Crisp Lachha Paratha, 1 Butter Naan, Boondi Raita, Fresh Salad, and 2 Gulab Jamuns.",
     mainPoints: [
       "Dal Makhani, Kadhai Paneer & Mix Veg",
-      "Basmati Rice, Laccha Parantha & Butter Naan",
+      "Basmati Rice, Lachha Paratha & Butter Naan",
       "Boondi Raita, Salad & 2 Gulab Jamuns"
     ],
     image: "/images/rasa_thali_deluxe_1791574688016.jpg",
@@ -174,7 +174,7 @@ export const MENU_ITEMS: MenuItem[] = [
     name: "Tandoori Paneer Tikka Platter",
     category: "thalis_platter",
     price: 300,
-    description: "Charcoal-roasted medley of Malai Paneer Tikka cubes with charred golden edges, grilled bell peppers, onions, served with cooling mint dip, laccha onions, and lemon wedges.",
+    description: "Charcoal-roasted medley of Malai Paneer Tikka cubes with charred golden edges, grilled bell peppers, onions, served with cooling mint dip, lachha onions, and lemon wedges.",
     mainPoints: [
       "Charcoal-roasted Malai Paneer Tikka chunks",
       "Charred bell peppers & seasoned onions",
@@ -760,7 +760,7 @@ export const MENU_ITEMS: MenuItem[] = [
     name: "Kathi Roll",
     category: "burgers_sandwiches",
     price: 100,
-    description: "Flaky parantha rolled with seasoned vegetables, paneer cubes, laccha onions, and tangy sauce.",
+    description: "Flaky parantha rolled with seasoned vegetables, paneer cubes, lachha onions, and tangy sauce.",
     image: "/images/rasa_truffle_croissant_1791568532396.jpg",
     dietary: "veg",
   },
@@ -1027,7 +1027,7 @@ export const MENU_ITEMS: MenuItem[] = [
     name: "Thali Premium",
     category: "thalis_platter",
     price: 260,
-    description: "Dal Makhani, Shahi Paneer, Basmati Rice, Boondi Raita, Fresh Salad + Sliced Onions, 1 Flaky Lacha Parantha, and 1 Gulab Jamun.",
+    description: "Dal Makhani, Shahi Paneer, Basmati Rice, Boondi Raita, Fresh Salad + Sliced Onions, 1 Flaky Lachha Paratha, and 1 Gulab Jamun.",
     image: "/images/rasa_thali_deluxe_1791574688016.jpg",
     dietary: "veg",
   },
@@ -1089,7 +1089,7 @@ export const MENU_ITEMS: MenuItem[] = [
   },
   {
     id: "tan-7",
-    name: "Lacha Parantha",
+    name: "Lachha Paratha",
     category: "tandoor",
     price: 55,
     description: "Multi-layered flaky tandoor bread brushed with butter.",
@@ -1559,3 +1559,4 @@ export function getItemGalleryImages(item: MenuItem): string[] {
   return Array.from(new Set(complements));
 }
 
+export const TOTAL_MENU_ITEMS_COUNT = MENU_ITEMS.length;

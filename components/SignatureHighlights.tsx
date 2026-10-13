@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import Image from "next/image";
-import { MENU_ITEMS } from "@/data/menu-data";
+import { MENU_ITEMS, TOTAL_MENU_ITEMS_COUNT } from "@/data/menu-data";
 import { useCart } from "@/context/cart-context";
 import { Plus, MessageCircle, Award, ChevronDown, ChevronUp } from "lucide-react";
 
@@ -32,7 +32,7 @@ export function SignatureHighlights() {
             Signature Highlights
           </h2>
           <p className="text-sm sm:text-base text-[#5C4C48] leading-relaxed">
-            The dishes Jammu loves most. From our sizzling Kalhadi Kulchas and aromatic Desi Ghee Rajma Chawal to our royal Deluxe Thalis and 1912 heritage sweets.
+            The dishes Jammu loves most. From our sizzling Kalhadi Kulchas and aromatic Desi Ghee Rajma Chawal to our royal Deluxe Thalis and traditional heritage sweets [confirm with owner].
           </p>
         </div>
 
@@ -157,7 +157,7 @@ export function SignatureHighlights() {
             href="#menu"
             className="inline-flex items-center gap-2 text-sm font-semibold text-[#C84B31] hover:text-[#A63820] underline underline-offset-4"
           >
-            View the complete 80+ item menu across all categories &rarr;
+            View the complete {TOTAL_MENU_ITEMS_COUNT} item menu across all categories &rarr;
           </a>
         </div>
       </div>
